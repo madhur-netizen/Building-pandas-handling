@@ -1,0 +1,40 @@
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+data = {
+    "A": [47,54,66,56,21,66,89,47,17,56,7,92,95,61,64,55,36,51,6,25,46,49,61,59,15],
+    "B": [17,78,81,47,95,20,82,26,64,35,97,49,3,68,20,42,41,65,92,1,20,97,13,71,80],
+    "C": [74,57,41,24,60,6,80,58,86,64,22,83,99,29,89,4,34,98,10,16,69,99,2,98,37],
+    "D": [49,95,58,59,55,63,74,32,76,4,61,26,58,73,47,26,56,77,46,18,39,90,63,2,21]
+}
+
+df = pd.DataFrame(data)
+print("First 5 rows:")
+print(df.head())
+df.drop_duplicates(inplace=True)
+print("\nSummary:")
+print(df.describe())
+print("\nMean:")
+print(df.mean())
+print("\nStandard Deviation:")
+print(df.std())
+corr = df.corr()
+print("\nCorrelation:")
+print(corr)
+df.hist(figsize=(8,5))
+plt.show()
+plt.plot(df['A'])
+plt.plot(df['B'])
+plt.plot(df['C'])
+plt.plot(df['D'])
+plt.title("Line Graph")
+plt.show()
+df.mean().plot(kind='bar')
+plt.title("Average Values")
+plt.show()
+plt.imshow(corr)
+plt.colorbar()
+plt.title("Correlation Heatmap")
+plt.show()
+print("\nProject Done")
